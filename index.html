@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>RoutinePlanner — Your study space</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+          <div class="brand-name">RoutinePlanner</div>
+          <div class="brand-sub">YOUR STUDY SPACE</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-label">Workspace</div>
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span> Dashboard</button>
+          <button class="nav-btn" data-page="tasks"><span class="nav-icon">☷</span> My tasks</button>
+          <button class="nav-btn" data-page="log"><span class="nav-icon">✎</span> Study log</button>
+          <button class="nav-btn" data-page="timetable"><span class="nav-icon">▦</span> Timetable</button>
+          <button class="nav-btn" data-page="resources"><span class="nav-icon">▤</span> Study resources</button>
+          <button class="nav-btn" data-page="focus"><span class="nav-icon">◷</span> Focus timer</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="mini-tip">
+          <strong>✦ A little reminder</strong>
+          <p>You don't have to finish everything at once. Start with one task and build momentum.</p>
+        </div>
+        <div class="sidebar-footer">ROUTINEPLANNER · 1.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <div class="brand-mark">R</div>
+          <span>RoutinePlanner</span>
+        </div>
+        <div class="top-date" id="topDate">Your study space</div>
+        <div class="top-actions">
+          <div class="avatar">RP</div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-banner">
+          <div class="eyebrow">YOUR PERSONAL STUDY SPACE</div>
+          <h1>Make today count.</h1>
+          <p>A clear plan makes studying feel more manageable. Let's get started.</p>
+          <div class="banner-date" id="bannerDate"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-top"><span>Total tasks</span><span class="stat-symbol">☷</span></div>
+            <div class="stat-number" id="statTotal">0</div>
+            <div class="stat-foot">In your task list</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-top"><span>Completed</span><span class="stat-symbol" style="background:var(--green-soft);color:var(--green)">✓</span></div>
+            <div class="stat-number" id="statCompleted">0</div>
+            <div class="stat-foot">Tasks checked off</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-top"><span>Remaining</span><span class="stat-symbol" style="background:var(--orange-soft);color:var(--orange)">◷</span></div>
+            <div class="stat-number" id="statRemaining">0</div>
+            <div class="stat-foot">One step at a time</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-top"><span>Days logged</span><span class="stat-symbol" style="background:#f3efff;color:#886bd7">✎</span></div>
+            <div class="stat-number" id="statDaysLogged">0</div>
+            <div class="stat-foot">Days in your study log</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div style="display:grid;gap:16px;min-width:0">
+            <div class="card progress-card">
+              <div class="card-head">
+                <div>
+                  <h2>Daily progress</h2>
+                  <div class="muted small" style="margin-top:4px">Your tasks, all in one place</div>
+                </div>
+                <span class="tag blue" id="progressLabel">Getting started</span>
+              </div>
+              <div class="progress-row">
+                <div class="progress-ring" id="progressRing"><span id="progressPercent">0%</span></div>
+                <div class="progress-copy">
+                  <strong id="progressTitle">A fresh start</strong>
+                  <p id="progressText">Add a task to start tracking your progress.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-pad">
+              <div class="card-head">
+                <h2>Today's tasks</h2>
+                <button class="btn btn-quiet btn-sm" data-go="tasks">View all →</button>
+              </div>
+              <div class="task-list" id="dashboardTasks"></div>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:16px;min-width:0">
+            <div class="card exam-card">
+              <div class="card-head" style="margin-bottom:0">
+                <div>
+                  <h2>Exam countdown</h2>
+                  <div class="muted small" style="margin-top:3px">Keep your next goal in sight</div>
+                </div>
+                <span class="stat-symbol">✧</span>
+              </div>
+              <div id="examDisplay">
+                <div class="exam-number">—</div>
+                <div class="muted small">Set an exam date below to begin.</div>
+              </div>
+              <form class="exam-form" id="examForm">
+                <div class="field">
+                  <label for="examName">Exam or goal name</label>
+                  <input id="examName" type="text" maxlength="55" placeholder="e.g. Final examinations">
+                </div>
+                <div class="field">
+                  <label for="examDate">Date</label>
+                  <input id="examDate" type="date">
+                </div>
+                <div style="display:flex;gap:7px">
+                  <button class="btn btn-primary btn-sm" type="submit">Save countdown</button>
+                  <button class="btn btn-quiet btn-sm" id="clearExam" type="button">Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card card-pad">
+              <div class="card-head">
+                <h2>Weekly timetable</h2>
+                <button class="btn btn-quiet btn-sm" data-go="timetable">Open →</button>
+              </div>
+              <div class="today-schedule" id="dashboardSchedule"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASKS -->
+      <section class="page" id="page-tasks">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">STAY ORGANIZED</div>
+            <h1>My tasks</h1>
+            <p class="page-description">Add assignments, set due dates, and check things off as you go.</p>
+          </div>
+        </div>
+
+        <div class="card task-form-card">
+          <div class="card-head">
+            <h2>＋ Add a task</h2>
+            <span class="tag blue">New task</span>
+          </div>
+          <form id="taskForm">
+            <div class="form-grid">
+              <div class="field wide">
+                <label for="taskTitle">Task name *</label>
+                <input id="taskTitle" required maxlength="100" placeholder="e.g. Revise Chapter 4 exercises">
+              </div>
+              <div class="field">
+                <label for="taskSubject">Subject</label>
+                <select id="taskSubject">
+                  <option>Mathematics</option><option>English</option>
+                  <option>Science</option><option>Bangla</option>
+                  <option>BGS</option><option>Islam</option><option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="taskDue">Due date</label>
+                <input id="taskDue" type="date">
+              </div>
+              <div class="field">
+                <label for="taskDuration">Estimated time</label>
+                <select id="taskDuration">
+                  <option value="15 min">15 minutes</option>
+                  <option value="30 min" selected>30 minutes</option>
+                  <option value="45 min">45 minutes</option>
+                  <option value="1 hour">1 hour</option>
+                  <option value="1.5 hours">1.5 hours</option>
+                  <option value="2 hours">2 hours</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority">
+                  <option value="Normal">Normal</option>
+                  <option value="High">High</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Add task <span>＋</span></button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card card-pad">
+          <div class="card-head" style="flex-wrap:wrap">
+            <div>
+              <h2>Your task list</h2>
+              <div class="muted small" style="margin-top:4px" id="taskCountLine">0 tasks</div>
+            </div>
+            <div class="filters">
+              <input id="taskSearch" type="search" placeholder="Search tasks…" aria-label="Search tasks">
+              <select id="taskFilter" aria-label="Filter tasks">
+                <option value="all">All tasks</option>
+                <option value="active">To do</option>
+                <option value="done">Completed</option>
+              </select>
+              <select id="subjectFilter" aria-label="Filter by subject">
+                <option value="all">All subjects</option>
+                <option>Mathematics</option><option>English</option>
+                <option>Science</option><option>Bangla</option>
+                <option>BGS</option><option>Islam</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="task-page-list" id="taskPageList"></div>
+        </div>
+      </section>
+
+      <!-- STUDY LOG -->
+      <section class="page" id="page-log">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">TRACK YOUR DAYS</div>
+            <h1>Study log</h1>
+            <p class="page-description">Write down what you studied each day, and look back on your whole year.</p>
+          </div>
+        </div>
+
+        <div class="card task-form-card">
+          <div class="card-head">
+            <h2>＋ Log today's study</h2>
+            <span class="tag blue">Daily entry</span>
+          </div>
+          <form id="logForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="logDate">Date</label>
+                <input id="logDate" type="date" required>
+              </div>
+              <div class="field">
+                <label for="logSubject">Subject</label>
+                <select id="logSubject">
+                  <option>Mathematics</option><option>English</option>
+                  <option>Science</option><option>Bangla</option>
+                  <option>BGS</option><option>Islam</option><option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="logMinutes">Time studied (minutes)</label>
+                <input id="logMinutes" type="number" min="1" max="600" placeholder="e.g. 45" required>
+              </div>
+              <div class="field">
+                <label for="logMood">How it went</label>
+                <select id="logMood">
+                  <option>Good</option>
+                  <option>Okay</option>
+                  <option>Hard</option>
+                </select>
+              </div>
+              <div class="field wide">
+                <label for="logText">What did you study? *</label>
+                <textarea id="logText" maxlength="600" placeholder="e.g. Finished the chapter 4 algebra exercises and read 10 pages of the science textbook…" required></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save to log ＋</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card card-pad">
+          <div class="card-head" style="flex-wrap:wrap">
+            <div>
+              <h2>Your study history</h2>
+              <div class="muted small" style="margin-top:4px" id="logCountLine">0 entries</div>
+            </div>
+            <div class="filters">
+              <select id="logYearFilter" aria-label="Filter by year">
+                <option value="all">All years</option>
+              </select>
+              <select id="logMonthFilter" aria-label="Filter by month">
+                <option value="all">All months</option>
+                <option value="0">January</option>
+                <option value="1">February</option>
+                <option value="2">March</option>
+                <option value="3">April</option>
+                <option value="4">May</option>
+                <option value="5">June</option>
+                <option value="6">July</option>
+                <option value="7">August</option>
+                <option value="8">September</option>
+                <option value="9">October</option>
+                <option value="10">November</option>
+                <option value="11">December</option>
+              </select>
+            </div>
+          </div>
+          <div class="log-summary" id="logSummary"></div>
+          <div class="log-list" id="logList"></div>
+        </div>
+      </section>
+
+      <!-- TIMETABLE -->
+      <section class="page" id="page-timetable">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">PLAN YOUR WEEK</div>
+            <h1>Weekly timetable</h1>
+            <p class="page-description">Give your study sessions a place in your week.</p>
+          </div>
+        </div>
+
+        <div class="timetable-layout">
+          <div class="card card-pad">
+            <div class="card-head"><h2>＋ Add a session</h2></div>
+            <form id="scheduleForm">
+              <div class="form-grid" style="grid-template-columns:1fr">
+                <div class="field">
+                  <label for="scheduleTitle">Session name *</label>
+                  <input id="scheduleTitle" required maxlength="75" placeholder="e.g. Mathematics practice">
+                </div>
+                <div class="field">
+                  <label for="scheduleSubject">Subject</label>
+                  <select id="scheduleSubject">
+                    <option>Mathematics</option><option>English</option>
+                    <option>Science</option><option>Bangla</option>
+                    <option>BGS</option><option>Islam</option><option>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="scheduleDay">Day</label>
+                  <select id="scheduleDay">
+                    <option>Monday</option><option>Tuesday</option>
+                    <option>Wednesday</option><option>Thursday</option>
+                    <option>Friday</option><option>Saturday</option><option>Sunday</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="scheduleTime">Start time</label>
+                  <input id="scheduleTime" type="time" value="16:00" required>
+                </div>
+                <div class="field">
+                  <label for="scheduleLength">Duration</label>
+                  <select id="scheduleLength">
+                    <option value="30">30 minutes</option>
+                    <option value="45" selected>45 minutes</option>
+                    <option value="60">1 hour</option>
+                    <option value="90">1.5 hours</option>
+                    <option value="120">2 hours</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Add to timetable ＋</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card card-pad">
+            <div class="card-head">
+              <div>
+                <h2>Your week</h2>
+                <div class="muted small" style="margin-top:4px">Choose a day to see its sessions.</div>
+              </div>
+            </div>
+            <div class="day-tabs" id="dayTabs"></div>
+            <div id="daySchedule" class="timetable-items"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESOURCES -->
+      <section class="page" id="page-resources">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">KEEP LEARNING</div>
+            <h1>Study resources</h1>
+            <p class="page-description">Save useful links, notes, and study materials by subject.</p>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="margin-bottom:16px">
+          <div class="card-head">
+            <h2>＋ Save a resource</h2>
+            <span class="tag blue">Your library</span>
+          </div>
+          <form id="resourceForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="resourceTitle">Resource title *</label>
+                <input id="resourceTitle" required maxlength="85" placeholder="e.g. Fractions revision notes">
+              </div>
+              <div class="field">
+                <label for="resourceSubject">Subject</label>
+                <select id="resourceSubject">
+                  <option>Mathematics</option><option>English</option>
+                  <option>Science</option><option>Bangla</option>
+                  <option>BGS</option><option>Islam</option><option>General</option>
+                </select>
+              </div>
+              <div class="field wide">
+                <label for="resourceUrl">Website or file link (optional)</label>
+                <input id="resourceUrl" type="url" placeholder="https://example.com">
+              </div>
+              <div class="field wide">
+                <label for="resourceNotes">Notes (optional)</label>
+                <textarea id="resourceNotes" maxlength="500" placeholder="What is this resource useful for?"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save resource ＋</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card card-pad">
+          <div class="card-head" style="flex-wrap:wrap">
+            <div>
+              <h2>Saved resources</h2>
+              <div id="resourceCountLine" class="muted small" style="margin-top:4px">Your personal study library</div>
+            </div>
+            <div class="filters">
+              <input type="search" id="resourceSearch" placeholder="Search resources…" aria-label="Search resources">
+              <select id="resourceFilter" aria-label="Filter resources">
+                <option value="all">All subjects</option>
+                <option>Mathematics</option><option>English</option>
+                <option>Science</option><option>Bangla</option>
+                <option>BGS</option><option>Islam</option><option>General</option>
+              </select>
+            </div>
+          </div>
+          <div class="resource-grid" id="resourceList"></div>
+        </div>
+      </section>
+
+      <!-- FOCUS TIMER -->
+      <section class="page" id="page-focus">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">FOCUS MODE</div>
+            <h1>Focus timer</h1>
+            <p class="page-description">Work in a focused block, then take a proper break.</p>
+          </div>
+        </div>
+
+        <div class="focus-layout">
+          <div class="card timer-card">
+            <div class="timer-modes">
+              <button class="mode-btn active" data-mode="focus">Focus · 25 min</button>
+              <button class="mode-btn" data-mode="short">Short break · 5 min</button>
+              <button class="mode-btn" data-mode="long">Long break · 15 min</button>
+            </div>
+            <div class="timer-circle" id="timerCircle">
+              <div class="timer-content">
+                <div class="timer-time" id="timerTime">25:00</div>
+                <div class="timer-caption" id="timerCaption">Time to focus</div>
+              </div>
+            </div>
+            <div class="timer-controls">
+              <button class="btn btn-primary" id="timerStart">Start focus</button>
+              <button class="btn btn-quiet" id="timerReset">Reset</button>
+            </div>
+            <div class="muted small" style="margin-top:15px" id="timerStatus">Your timer is ready when you are.</div>
+          </div>
+
+          <div class="card focus-note">
+            <h2>How to use focus mode</h2>
+            <p class="muted small" style="margin:7px 0 0">Try this simple rhythm for a study session:</p>
+            <ul>
+              <li>Choose one task before starting.</li>
+              <li>Focus on that task until the timer ends.</li>
+              <li>Take a short break away from your screen.</li>
+              <li>Repeat, then take a longer break after a few sessions.</li>
+            </ul>
+            <div style="background:#f5f8ff;border:1px solid #eaf0ff;border-radius:12px;padding:13px;margin-top:18px">
+              <strong style="font-size:11px">A useful tip</strong>
+              <p class="muted small" style="margin:5px 0 0">Put your phone on silent and keep only the books or tabs you need open. Adjust the timer to suit your schedule.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span>Home</button>
+    <button class="nav-btn" data-page="tasks"><span class="nav-icon">☷</span>Tasks</button>
+    <button class="nav-btn" data-page="log"><span class="nav-icon">✎</span>Log</button>
+    <button class="nav-btn" data-page="timetable"><span class="nav-icon">▦</span>Week</button>
+    <button class="nav-btn" data-page="resources"><span class="nav-icon">▤</span>Saved</button>
+    <button class="nav-btn" data-page="focus"><span class="nav-icon">◷</span>Focus</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
